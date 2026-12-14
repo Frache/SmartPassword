@@ -1,0 +1,6 @@
+{
+  "_comment": "Copy these three values from Partner Center: Apps and games > SmartPassword > Product management > Product identity. Until then the placeholders produce a package that builds but that the Store rejects.",
+  "IdentityName": "00000PLACEHOLDER.SmartPassword",
+  "Publisher": "CN=00000000-0000-0000-0000-000000000000",
+  "PublisherDisplayName": "Frederik Boelskifte Jakobsen"
+}

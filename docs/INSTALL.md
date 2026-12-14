@@ -24,6 +24,16 @@ This guide takes you from download to a working vault, and explains how updates,
 
 ## 2. Install
 
+There are three ways to install SmartPassword. They are the same program and open the same vault files.
+
+- **Microsoft Store** (once published): install it from the Store. The Store keeps it updated. This is the only option that works on PCs with **Smart App Control** turned on, because Microsoft signs Store apps.
+- **Installer:** download **SmartPassword-Setup-&lt;version&gt;.exe** from the [latest release](https://github.com/Frache/SmartPassword/releases/latest) and run it. It installs for your user only, without administrator rights, into `%LOCALAPPDATA%\Programs\SmartPassword`, and adds a Start menu entry. Uninstall it from **Settings → Apps**. The built-in updater works as described in [section 5](#5-updating).
+- **Portable exe:** follow the steps below.
+
+The installer and the portable exe are not yet code-signed, so Smart App Control blocks them, and SmartScreen warns you about them (see below).
+
+### Portable exe
+
 1. Open the [latest release](https://github.com/Frache/SmartPassword/releases/latest) and download **SmartPassword.exe**.
 2. Create a folder for the program. The recommended location is your own programs folder, which needs no administrator rights:
 
@@ -81,6 +91,8 @@ Next time you start SmartPassword, it remembers the vault, and you only type the
    Overwriting cannot reach copies in the Recycle Bin, backups, OneDrive version history or on SSD drives. If the export was ever in OneDrive or a backup, delete it there too.
 
 ## 5. Updating
+
+> **Microsoft Store version:** the Store updates SmartPassword. The built-in updater below is switched off, and the app makes no network connections.
 
 ### Automatic (recommended)
 

@@ -28,7 +28,9 @@ public partial class UpdateViewModel : ViewModelBase
 
     public bool IsAvailable => Available != null;
     public string AvailableText => Available == null ? "" : $"Version {Format(Available.Version)} er klar.";
-    public string CurrentVersionText => $"Version {Updater.CurrentVersionText}";
+    public string CurrentVersionText => Updater.IsStorePackage
+        ? $"Version {Updater.CurrentVersionText} · opdateres via Microsoft Store"
+        : $"Version {Updater.CurrentVersionText}";
     public bool CanSelfUpdate => Updater.CanSelfUpdate;
 
     public bool CheckAutomatically

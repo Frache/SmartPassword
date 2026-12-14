@@ -4,6 +4,7 @@ using System.IO;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
 using SmartPassword.Core.Updates;
@@ -24,11 +25,18 @@ public sealed class Updater
 
     public static string CurrentVersionText => $"{CurrentVersion.Major}.{CurrentVersion.Minor}.{CurrentVersion.Build}";
 
-    /// <summary>The exe that would be replaced, or null when not running as a published single-file exe (e.g. from Visual Studio).</summary>
+    /// <summary>
+    /// True when running from an MSIX package, i.e. the Microsoft Store version. The Store installs updates
+    /// itself, its policies forbid an app from updating itself, and the package folder is read-only anyway.
+    /// </summary>
+    public static bool IsStorePackage { get; } = DetectPackage();
+
+    /// <summary>The exe that would be replaced, or null when not running as a published single-file exe (e.g. from Visual Studio) or from the Store.</summary>
     public static string? InstalledExe
     {
         get
         {
+            if (IsStorePackage) return null;
             // Single-file apps have no assembly location; a normal build output does. That is exactly the test here.
 #pragma warning disable IL3000
             if (!string.IsNullOrEmpty(typeof(Updater).Assembly.Location)) return null;
@@ -100,6 +108,26 @@ public sealed class Updater
     {
         if (InstalledExe is { } exe) UpdateInstaller.CleanUp(exe);
     }
+
+    private static bool DetectPackage()
+    {
+        if (!OperatingSystem.IsWindows()) return false;
+        try
+        {
+            // Without a package identity the call fails with APPMODEL_ERROR_NO_PACKAGE; with one, it asks for a buffer.
+            uint length = 0;
+            return GetCurrentPackageFullName(ref length, IntPtr.Zero) != AppModelErrorNoPackage;
+        }
+        catch (EntryPointNotFoundException)
+        {
+            return false;
+        }
+    }
+
+    private const int AppModelErrorNoPackage = 15700;
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
+    private static extern int GetCurrentPackageFullName(ref uint packageFullNameLength, IntPtr packageFullName);
 
     private static HttpClient CreateClient()
     {
